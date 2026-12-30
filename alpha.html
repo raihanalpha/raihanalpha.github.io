@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>ALPHA - Demo Verifikasi Restitusi</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Demo ALPHA, aplikasi verifikasi klaim kesehatan buatan Raihan Alpha. Semua data karangan."><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><style>:root{
+    
+    --brand-900:#061A33; --brand-800:#0A2A52; --brand-700:#0F4C9C;
+    --brand-600:#1766C2; --brand-200:#BCD4F0; --brand-100:#DCE8F7;
+    --brand-50:#EEF4FC; --sky:#38A8E8; --sky-soft:#8FD0F5;
+    --gold:#E39B2D; --gold-soft:#F6C46A;
+    --canvas:#F2F5F9; --surface:#FFFFFF; --surface-2:#F7F9FC;
+    --border:#DEE4EC; --border-strong:#C6D0DD;
+    --text:#0E1B2C; --text-2:#45536A; --text-3:#76839A;
+    --ok:#1E7A55;   --ok-bg:#EAF5EF;   --ok-bd:#BFDCCB;   --ok-fg:#155C40;
+    --warn:#B07A16; --warn-bg:#FBF4E3; --warn-bd:#EBD5A3; --warn-fg:#7A5410;
+    --bad:#B3362B;  --bad-bg:#FBEDEB;  --bad-bd:#EBC3BD;  --bad-fg:#8E2A21;
+    --info:#2F5D8A; --info-bg:#EEF4FA; --info-bd:#CBDBEB; --info-fg:#244A70;
+    --radius:14px; --radius-md:10px; --radius-sm:8px;
+    --shadow-sm:0 1px 2px rgba(14,27,44,.05);
+    --shadow:0 1px 2px rgba(14,27,44,.04), 0 6px 20px -10px rgba(14,27,44,.14);
+    --font:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+    
+    --forest:var(--brand-800); --forest-2:var(--brand-900); --moss:var(--brand-600);
+    --paper:var(--canvas); --line:var(--border); --line-soft:#EBF0F6;
+    --ink:var(--text); --muted:var(--text-2);
+}
+html, body, .stApp{ font-family:var(--font); }
+.stApp{
+    color:var(--text);
+    
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Cg fill='none' stroke='rgba%2815,76,156,0.07%29' stroke-width='1.5'%3E%3Ccircle cx='420' cy='420' r='90'/%3E%3Ccircle cx='420' cy='420' r='170'/%3E%3Ccircle cx='420' cy='420' r='250'/%3E%3Ccircle cx='420' cy='420' r='330'/%3E%3C/g%3E%3Cg fill='rgba%2815,76,156,0.06%29' stroke='rgba%2815,76,156,0.12%29' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M402 560 L438 560 L431 452 L409 452 Z'/%3E%3Crect x='386' y='442' width='68' height='10' rx='2'/%3E%3Cpath d='M389 442 L451 442 L459 406 L381 406 Z' fill='rgba%2856,168,232,0.10%29'/%3E%3Crect x='376' y='396' width='88' height='10' rx='3'/%3E%3Cpath d='M420 396 V364'/%3E%3C/g%3E%3Ccircle cx='420' cy='359' r='5' fill='rgba%28227,155,45,0.35%29'/%3E%3C/svg%3E") right -60px bottom -60px / 560px 560px no-repeat fixed,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='520' viewBox='0 0 760 520'%3E%3Cg fill='none' stroke='rgba%2815,76,156,0.11%29' stroke-width='1.3' stroke-dasharray='6 8' stroke-linecap='round'%3E%3Cpath d='M-20 420 C 160 380 300 220 520 170 S 760 120 790 60'/%3E%3Cpath d='M-20 120 C 120 150 230 260 380 300 S 640 360 790 470'/%3E%3Cpath d='M140 540 C 200 400 330 360 470 420 S 700 520 760 540'/%3E%3C/g%3E%3Cg fill='none' stroke='rgba%2815,76,156,0.11%29' stroke-width='1.4'%3E%3Cpath d='M520 162 l8 14 h-16 z'/%3E%3Cpath d='M380 292 l8 14 h-16 z'/%3E%3Ccircle cx='470' cy='420' r='5'/%3E%3Ccircle cx='160' cy='390' r='4'/%3E%3C/g%3E%3Cg fill='rgba%2815,76,156,0.15%29'%3E%3Cpath transform='translate%28300 236%29 rotate%28-28%29' d='M11 0 L-1 -1.6 L-6 -9 L-8.4 -9 L-5 -1.6 L-10.5 -1.3 L-12.6 -4.2 L-14.2 -4.2 L-13 0 L-14.2 4.2 L-12.6 4.2 L-10.5 1.3 L-5 1.6 L-8.4 9 L-6 9 L-1 1.6 Z'/%3E%3Cpath transform='translate%28620 410%29 rotate%2830%29 scale%28.85%29' d='M11 0 L-1 -1.6 L-6 -9 L-8.4 -9 L-5 -1.6 L-10.5 -1.3 L-12.6 -4.2 L-14.2 -4.2 L-13 0 L-14.2 4.2 L-12.6 4.2 L-10.5 1.3 L-5 1.6 L-8.4 9 L-6 9 L-1 1.6 Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 760px 520px repeat fixed,
+        radial-gradient(1100px 520px at 88% -8%, rgba(56,168,232,.20), transparent 62%),
+        radial-gradient(900px 480px at -6% 4%, rgba(15,76,156,.09), transparent 60%),
+        linear-gradient(180deg, #E6EFFA 0px, #EEF3F9 380px, var(--canvas) 760px) fixed;
+    background-color:var(--canvas);
+}
+h1, h2, h3, h4{
+    font-family:var(--font);
+    color:var(--text);
+    letter-spacing:-.01em;
+}
+@keyframes alpha-sweep{ to{ transform:rotate(360deg); } }
+@keyframes alpha-blink{ 0%,55%,100%{ opacity:1; } 70%,90%{ opacity:.15; } }
+@keyframes alpha-wave{ 0%{ opacity:0; } 30%{ opacity:.9; } 100%{ opacity:0; } }
+.appbar{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:1.5rem; flex-wrap:wrap;
+    min-height:148px;
+    background:
+        radial-gradient(130% 160% at 100% 0%, rgba(56,168,232,.28) 0%, transparent 55%),
+        linear-gradient(118deg, var(--brand-900) 0%, var(--brand-800) 48%, var(--brand-700) 100%);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:var(--radius);
+    padding:1.35rem 1.6rem;
+    box-shadow:0 14px 34px -18px rgba(6,26,51,.75);
+    position:relative; overflow:hidden; isolation:isolate;
+    color:#fff;
+}
+.appbar:before{
+    content:""; position:absolute; inset:0; z-index:-2;
+    background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 45%);
+    mask-image:linear-gradient(90deg, transparent 0%, #000 45%);
+}
+.appbar:after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:3px; z-index:-1;
+    background:repeating-linear-gradient(90deg, var(--gold-soft) 0 18px, transparent 18px 34px);
+    opacity:.55;
+}
+.appbar .radar{
+    position:absolute; z-index:-1; pointer-events:none;
+    width:360px; height:360px; right:-91px; bottom:-55px;
+    border-radius:50%;
+    background:repeating-radial-gradient(circle, transparent 0 44px,
+               rgba(143,208,245,.16) 44px 45px);
+    -webkit-mask-image:radial-gradient(circle, #000 62%, transparent 71%);
+    mask-image:radial-gradient(circle, #000 62%, transparent 71%);
+}
+.appbar .radar:before{
+    content:""; position:absolute; inset:0; border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(56,168,232,.40), rgba(56,168,232,0) 70deg, transparent 360deg);
+    animation:alpha-sweep 6s linear infinite;
+}
+.appbar .scene{
+    position:absolute; right:0; bottom:0; height:100%; width:560px;
+    z-index:-1; pointer-events:none;
+}
+.appbar .scene .beacon{ animation:alpha-blink 1.6s ease-in-out infinite; }
+.appbar .scene .wave{ animation:alpha-wave 2.4s ease-out infinite; }
+.appbar .scene .wave.w2{ animation-delay:.6s; }
+.appbar .scene .wave.w3{ animation-delay:1.2s; }
+.appbar .brand{ display:flex; align-items:center; gap:1rem; min-width:0; flex:1 1 360px; }
+.appbar .mark{
+    width:56px; height:56px; flex:none; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 8px 18px -10px rgba(0,0,0,.6);
+    backdrop-filter:blur(4px);
+}
+.appbar .mark svg{ width:32px; height:32px; }
+.appbar .name{
+    font-weight:800; font-size:1.45rem; letter-spacing:.24em;
+    color:#fff; line-height:1.1;
+}
+.appbar .name small{
+    font-weight:600; letter-spacing:.02em; font-size:.85rem;
+    color:var(--sky-soft); margin-left:.7rem;
+}
+.appbar .tag{
+    margin-top:.35rem; font-size:.95rem; color:rgba(226,236,250,.82); line-height:1.45;
+    max-width:560px;
+}
+.appbar .meta{
+    display:flex; flex-direction:column; align-items:flex-start; gap:.45rem;
+    flex:0 0 auto; margin-right:clamp(0px, 14vw, 230px);
+}
+.appbar .pill{
+    color:#fff; background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20);
+    backdrop-filter:blur(6px);
+}
+.appbar .pill svg{ width:15px; height:15px; flex:none; opacity:.9; }
+.appbar .pill .dot{ background:#5BE3A1; box-shadow:0 0 0 3px rgba(91,227,161,.18); }
+.appbar .pill.test .dot{ background:var(--gold-soft); box-shadow:0 0 0 3px rgba(246,196,106,.2); }
+.pill{
+    display:inline-flex; align-items:center; gap:.45rem;
+    padding:.34rem .8rem; border-radius:999px;
+    font-size:.8rem; font-weight:600; color:var(--brand-800);
+    background:var(--brand-50); border:1px solid var(--brand-100);
+    white-space:nowrap;
+}
+.pill.subtle{ color:var(--text-2); background:var(--surface-2); border-color:var(--border); }
+.pill .dot{ width:7px; height:7px; border-radius:50%; background:var(--ok); }
+@media (prefers-reduced-motion: reduce){
+    .appbar .radar:before, .appbar .scene *, .stApp::before, .stApp::after{
+        animation:none !important;
+    }
+}
+.flow{
+    margin:.85rem 0 .2rem 0;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);
+    overflow:hidden;
+}
+.flow-steps{ display:grid; grid-template-columns:repeat(4, 1fr); }
+.flow-step{
+    display:flex; align-items:center; gap:.8rem;
+    padding:.95rem 1.15rem; position:relative;
+}
+.flow-step + .flow-step:before{
+    content:""; position:absolute; left:0; top:22%; bottom:22%;
+    width:1px; background:var(--border);
+}
+.flow-num{
+    width:32px; height:32px; flex:none; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:.86rem;
+    border:1.5px solid var(--border-strong);
+    background:var(--surface); color:var(--text-3);
+}
+.flow-text{ display:flex; flex-direction:column; line-height:1.3; min-width:0; }
+.flow-text b{ color:var(--text); font-size:.92rem; font-weight:700; }
+.flow-text span{ color:var(--text-3); font-size:.78rem; }
+.flow-step.done .flow-num{ background:var(--ok); border-color:var(--ok); color:#fff; }
+.flow-step.done .flow-text b{ color:var(--text-2); }
+.flow-step.active .flow-num{
+    background:var(--brand-700); border-color:var(--brand-700); color:#fff;
+    box-shadow:0 0 0 4px var(--brand-100);
+}
+.flow-step.active .flow-text b{ color:var(--brand-800); }
+.flow-step.todo{ opacity:.72; }
+.flow-bar{ height:3px; background:var(--line-soft); }
+.flow-bar i{
+    display:block; height:100%;
+    background:linear-gradient(90deg, var(--brand-700), var(--gold));
+    border-radius:0 3px 3px 0; transition:width .4s ease;
+}
+.sec{
+    display:flex; align-items:center; gap:.95rem;
+    margin:.4rem 0 1.15rem 0;
+}
+.sec-num{
+    flex:none; width:44px; height:44px; border-radius:12px;
+    background:var(--brand-50); border:1px solid var(--brand-100);
+    color:var(--brand-700);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:1rem; letter-spacing:.02em;
+}
+.sec-title{
+    font-size:1.45rem; font-weight:800; color:var(--text);
+    line-height:1.2; letter-spacing:-.015em;
+}
+.sec-sub{ font-size:.95rem; color:var(--text-2); margin-top:.15rem; line-height:1.45; }
+.sub-title{
+    font-size:1.05rem; font-weight:700; color:var(--text);
+    margin:1.3rem 0 .45rem 0;
+}
+h2{
+    font-weight:700; font-size:1.35rem; color:var(--text);
+    border:none; padding:0 !important; margin-top:1.8rem;
+}
+.stats{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(178px, 1fr));
+    gap:.75rem; margin:.15rem 0 1.1rem 0;
+}
+.stat{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    padding:.95rem 1.05rem .9rem 1.05rem;
+    box-shadow:var(--shadow-sm);
+    position:relative;
+}
+.stat-label{
+    display:flex; align-items:center; gap:.45rem;
+    font-size:.72rem; font-weight:700; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--text-3);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.stat-label:before{
+    content:""; width:8px; height:8px; border-radius:50%;
+    background:var(--border-strong); flex:none;
+}
+.stat.gold .stat-label:before{ background:var(--gold); }
+.stat.ok .stat-label:before{ background:var(--ok); }
+.stat.warn .stat-label:before{ background:var(--warn); }
+.stat.bad .stat-label:before{ background:var(--bad); }
+.stat-value{
+    font-size:1.6rem; font-weight:800; color:var(--text);
+    line-height:1.25; margin-top:.35rem; white-space:nowrap;
+    letter-spacing:-.02em;
+}
+.stat.ok .stat-value{ color:var(--ok-fg); }
+.stat.bad .stat-value{ color:var(--bad-fg); }
+.stat-sub{ font-size:.8rem; color:var(--text-3); margin-top:.1rem; }
+.note{
+    display:flex; gap:.75rem; align-items:flex-start;
+    padding:.8rem 1rem; border-radius:var(--radius-md);
+    border:1px solid var(--border); background:var(--surface);
+    margin:.5rem 0 .85rem 0; font-size:.94rem; line-height:1.55;
+    color:var(--text);
+}
+.note .ico{
+    flex:none; width:26px; height:26px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center; margin-top:1px;
+}
+.note .ico svg{ width:16px; height:16px; }
+.note b{ font-weight:700; }
+.note .muted{ color:var(--text-2); }
+.note.info{ background:var(--info-bg); border-color:var(--info-bd); }
+.note.info .ico{ background:#DCE8F4; color:var(--info); }
+.note.warn{ background:var(--warn-bg); border-color:var(--warn-bd); }
+.note.warn .ico{ background:#F5E6C2; color:var(--warn); }
+.note.bad{ background:var(--bad-bg); border-color:var(--bad-bd); }
+.note.bad .ico{ background:#F5D5D0; color:var(--bad); }
+.note.ok{ background:var(--ok-bg); border-color:var(--ok-bd); }
+.note.ok .ico{ background:#D3EBDE; color:var(--ok); }
+.chip{
+    display:inline-block; padding:.12rem .6rem; margin:.18rem .25rem .1rem 0;
+    border-radius:999px; background:rgba(255,255,255,.75);
+    border:1px solid var(--border); font-size:.82rem; font-weight:600;
+    color:var(--text-2); font-variant-numeric:tabular-nums;
+}
+.doc-title{ font-weight:700; color:var(--brand-800); font-size:1rem; padding-top:.5rem; word-break:break-word; }
+.doc-meta{ margin:.2rem 0 .4rem 0; font-size:.85rem; color:var(--text-2); line-height:1.9; }
+.doc-mode{ color:var(--text-3); font-size:.78rem; margin-left:.2rem; }
+.doc-fields{ padding-bottom:.3rem; }
+.doc-body{ padding-top:.2rem; }
+.pt-title{ font-weight:700; color:var(--text); font-size:1rem; padding-top:.15rem; word-break:break-word; }
+.pt-sub{ font-size:.78rem; color:var(--text-3); line-height:1.9; }
+.badge, .edited-tag{
+    display:inline-block; margin-left:.3rem; padding:.08rem .55rem;
+    border-radius:999px; border:1px solid; font-size:.72rem; font-weight:700;
+    white-space:nowrap;
+}
+.badge.ok{ background:var(--ok-bg); border-color:var(--ok-bd); color:var(--ok-fg); }
+.badge.warn, .edited-tag{ background:var(--warn-bg); border-color:var(--warn-bd); color:var(--warn-fg); }
+.badge.na{ background:var(--surface-2); border-color:var(--border); color:var(--text-3); }
+.badge.info{ background:var(--info-bg); border-color:var(--info-bd); color:var(--info-fg); }
+.kv{ display:flex; gap:.8rem; padding:.36rem 0; border-bottom:1px solid var(--line-soft); }
+.kv-label{ flex:0 0 42%; color:var(--text-3); font-size:.85rem; }
+.kv-value{ flex:1; color:var(--text); font-weight:600; font-size:.9rem; word-break:break-word; }
+.kv-empty{ color:#A9B4C3; font-weight:400; }
+.total-box{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:.7rem; padding:.65rem .95rem; border-radius:var(--radius-sm); border:1px solid;
+}
+.total-box span{ font-size:.85rem; font-weight:600; }
+.total-box strong{ font-size:1.1rem; font-weight:800; }
+.cmp-box{ border:1px solid; border-radius:var(--radius-md); padding:.9rem 1.1rem; margin-bottom:.7rem; }
+.cmp-title{ font-size:.82rem; font-weight:700; opacity:.85; }
+.cmp-value{ font-size:1.45rem; font-weight:800; margin-top:.15rem; }
+.cmp-note{ font-size:.78rem; min-height:1.1rem; opacity:.85; }
+.total-box.ok, .cmp-box.ok{ background:var(--ok-bg); border-color:var(--ok-bd); color:var(--ok-fg); }
+.total-box.bad, .cmp-box.bad{ background:var(--bad-bg); border-color:var(--bad-bd); color:var(--bad-fg); }
+.total-box.na, .cmp-box.na{ background:var(--warn-bg); border-color:var(--warn-bd); color:var(--warn-fg); }
+.app-footer{
+    display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+    margin-top:.6rem; padding:.9rem 0 .2rem 0;
+    font-size:.8rem; color:var(--text-3);
+}
+.app-footer b{ color:var(--text-2); font-weight:700; letter-spacing:.12em; }
+@media(max-width:1000px){
+    .flow-steps{ grid-template-columns:repeat(2, 1fr); }
+    .flow-step:nth-child(3):before{ display:none; }
+    .flow-step:nth-child(n+3){ border-top:1px solid var(--border); }
+}
+@media(max-width:700px){
+    .block-container, [data-testid="stMainBlockContainer"]{ padding:1rem .9rem 3rem .9rem; }
+    .appbar{ padding:1.05rem 1.05rem 1.2rem 1.05rem; min-height:0; }
+    .appbar .meta{ align-items:flex-start; flex-direction:row; flex-wrap:wrap;
+                   flex:1 1 100%; min-width:0; margin-right:0; }
+    .appbar .scene{ opacity:.35; width:420px; }
+    .appbar .radar{ display:none; }
+    .stApp{ background-size:300px 300px, 600px 410px, auto, auto, auto; }
+    .appbar .name{ font-size:1.25rem; }
+    .pill{ white-space:normal; max-width:100%; }
+    .appbar .name small{ display:none; }
+    .flow-steps{ grid-template-columns:1fr; }
+    .flow-step:before{ display:none; }
+    .flow-step + .flow-step{ border-top:1px solid var(--border); }
+    .sec-title{ font-size:1.25rem; }
+    .stat-value{ font-size:1.35rem; }
+    .kv{ flex-direction:column; gap:.1rem; }
+    .kv-label{ flex:1; }
+}
+*{box-sizing:border-box}body{margin:0;-webkit-font-smoothing:antialiased;line-height:1.5}.stApp{min-height:100vh;font-size:16px;overflow-x:clip}.wrap{max-width:1072px;margin:auto;padding:1.6rem 1rem 3rem}
+.demo{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;background:#FFF7E6;border:1px solid var(--warn-bd);color:var(--warn-fg);border-radius:var(--radius-md);padding:.6rem .9rem;margin-bottom:1rem;font-size:.9rem}.demo a{color:inherit;font-weight:700}.demo div{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.i{width:1.05em;height:1.05em;flex:none;vertical-align:-.16em}.pen{width:14px;height:14px;color:#8a97ab;margin-right:.4rem;vertical-align:-2px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;width:100%;min-height:42px;padding:.45rem .9rem;border-radius:var(--radius-sm);font:600 .92rem var(--font);background:var(--surface);border:1px solid var(--border-strong);color:var(--brand-800);box-shadow:var(--shadow-sm);cursor:pointer}.b:hover{background:var(--brand-50);border-color:var(--brand-200)}.b:disabled{opacity:.5;cursor:not-allowed}.b.pr{background:var(--brand-700);border-color:var(--brand-700);color:#fff}.b.pr:hover{background:var(--brand-800)}.b.pr:disabled{background:#A3B6CF;border-color:#A3B6CF;opacity:1}.demo .b{width:auto;min-height:36px;background:var(--brand-700);border-color:var(--brand-700);color:#fff}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}.row2{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:1rem;align-items:center}h2.sec-title,h3{margin:0;border:0}.sec-title{padding:0!important}h3.sub-title{margin:.3rem 0 .45rem}
+.seg{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 1rem}.seg label{display:inline-flex;align-items:center;gap:.35rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.55rem .95rem;font-weight:600;font-size:.92rem;box-shadow:var(--shadow-sm);cursor:pointer}.seg .on{border-color:var(--brand-600);background:var(--brand-50);box-shadow:inset 0 0 0 1px var(--brand-600)}input[type=radio],input[type=checkbox]{accent-color:var(--brand-700);width:16px;height:16px;margin:0 .2rem 0 0;flex:none}
+.al{padding:.9rem 1rem;border-radius:var(--radius-md);margin:.6rem 0;font-size:.94rem;overflow-wrap:anywhere}.al.success{background:#E4F2EA;color:#155C40}.al.info{background:#E7F0FB;color:#0F4C9C}.al.warning{background:#FBF1DC;color:#7A5410}
+.ex{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-sm);margin:.7rem 0}.ex summary{display:flex;align-items:center;gap:.45rem;padding:.75rem 1rem;font-size:.94rem;font-weight:600;cursor:pointer;list-style:none}.ex summary:hover{color:var(--brand-700)}summary::-webkit-details-marker{display:none}.ex[open] .ch{transform:rotate(90deg)}.exb{padding:.2rem 1rem 1rem}
+.ck{display:flex;align-items:flex-start;gap:.4rem;margin:.8rem 0;font-size:.94rem;font-weight:600;color:var(--text-2);cursor:pointer}.ck input{margin-top:.25rem}
+.tabs{display:flex;gap:1rem;border-bottom:1px solid var(--border);margin-top:1.2rem;overflow-x:auto}.tabs button{display:inline-flex;gap:.3rem;align-items:center;background:none;border:0;border-bottom:2.5px solid transparent;padding:.6rem 0;min-height:44px;font:500 .9rem var(--font);color:var(--text);cursor:pointer;white-space:nowrap}.tabs [aria-selected=true]{color:var(--brand-700);border-color:var(--brand-700);font-weight:600}.tp{padding-top:1rem}
+.th{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-bottom:.7rem}.pop{position:relative;flex:none}.pop summary{display:inline-flex;align-items:center;gap:.3rem;min-height:34px;padding:0 .9rem;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--brand-800);font-size:.85rem;font-weight:500;cursor:pointer;list-style:none}.pop>div{position:absolute;right:0;top:calc(100% + 6px);z-index:9;width:min(420px,86vw);background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:0 14px 34px -12px rgba(6,26,51,.35);padding:.6rem 1rem;font-size:.92rem;line-height:1.6}.pop ul{padding-left:1.1rem;margin:.3rem 0}.pop p{margin:.4rem 0}
+textarea,.tx{display:block;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:9.6px;padding:.6rem .8rem;font:400 .95rem/1.6 var(--font);color:var(--text)}textarea{height:140px;resize:vertical}::placeholder{color:#76839A;opacity:1}.fl{display:block;font-size:.88rem;font-weight:600;color:var(--text-2);margin:.9rem 0 .35rem}.cap{font-size:.88rem;color:var(--text-3);margin:.7rem 0}.try{font-size:.88rem;color:var(--text-2);margin-top:.5rem}.ln{border:0;background:none;color:var(--brand-700);font:600 1em var(--font);text-decoration:underline;padding:.3rem 0;cursor:pointer}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:1rem 1.1rem;box-shadow:var(--shadow-sm)}.card p{margin:.4rem 0}.dz{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;border:1.5px dashed var(--brand-200);background:var(--surface-2);border-radius:var(--radius-md);padding:1rem}.dz>.i{width:28px;height:28px;color:var(--brand-600)}.dz div{flex:1 1 200px}.dz span{display:block;font-size:.85rem;color:var(--text-3)}.dz .b{width:auto}.pl{border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);padding:.1rem 1rem;margin-bottom:.8rem}
+.pg{margin:1rem 0;font-size:.92rem;color:var(--text-2)}.pg i{display:block;height:8px;border-radius:9px;background:var(--brand-100);margin:.5rem 0 .7rem;overflow:hidden}.pg b{display:block;height:100%;background:linear-gradient(90deg,var(--brand-700),var(--brand-600));transition:width .4s}.pg .b{width:auto}
+.gr{overflow:auto;max-height:470px;border:1px solid var(--border);border-radius:var(--radius-md);background:rgba(255,255,255,.55);box-shadow:var(--shadow-sm);margin:.4rem 0 .9rem}table{border-collapse:separate;border-spacing:0;font-size:.86rem;font-variant-numeric:tabular-nums;min-width:100%}th,td{border-right:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;height:35px;padding:0 .55rem;white-space:nowrap;text-align:left}th{position:sticky;top:0;z-index:2;background:#F1F5FA;color:#45536A;font-weight:500}.tall td{height:44px}.r{text-align:right}.c{text-align:center}td .ce{padding:0}
+.ce{width:100%;min-width:92px;height:33px;border:0;background:transparent;font:inherit;color:inherit;border-radius:4px}.w .ce{min-width:150px}.ce.n{text-align:right}.ce:hover{background:var(--brand-50)}.ce:focus{outline:2px solid var(--brand-600);background:#fff}.hot{background:#FBF1DC}
+.crop{display:inline-block;font:600 13px "Courier New",monospace;color:#2b2b33;background:#efece3;border:1px solid #d9d4c6;padding:.2rem .5rem;transform:rotate(-.6deg)}.crop.blur{color:rgba(43,43,51,.75);text-shadow:0 0 1.6px #2b2b33}.cr3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.6rem 0}.cr3 b{display:block;margin-top:.45rem;font-size:.92rem}.cr3 .cap{margin:.2rem 0}.badt{color:var(--bad)}.pp svg{display:block;width:100%;border-radius:6px}.pp{overflow-x:auto}
+.b3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}.c21{display:grid;grid-template-columns:2fr 1fr;gap:1rem}.c31{display:grid;grid-template-columns:3fr 1fr;gap:1rem;align-items:end}.ab{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem 2rem}.ab h3{font-size:1.02rem;margin-bottom:.3rem}.ab p{margin:0;color:var(--text-2)}hr{border:0;border-top:1px solid var(--border);margin:2.6rem 0 1.8rem;scroll-margin-top:0}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.stat{padding:.8rem}.stat-label{white-space:normal;letter-spacing:.02em}.wrap{padding:.8rem .8rem 2rem}.row2,.b3,.c21,.c31,.cr3,.ab{grid-template-columns:minmax(0,1fr)}.b3 span:empty{display:none}.th{align-items:flex-start}.pp svg{min-width:560px}.demo .b,.demo div{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head><body class="stApp"><div class="wrap">
+<div class="demo"><span><b>Demo.</b> Semua nama, rumah sakit, nomor, dan angka di sini karangan.</span><div><button type="button" class="b" data-a="tur">Jalankan contoh</button><a href="#tentang">Tentang aplikasi</a></div></div>
+<header class="appbar"><div class="radar"></div><svg class="scene" viewBox="0 0 560 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path id="alpha-route" d="M-10 150 C 130 146 250 60 575 26" fill="none" stroke="rgba(143,208,245,.38)" stroke-width="1.4" stroke-dasharray="5 7"/><g fill="rgba(255,255,255,.92)"><path d="M11 0 L-1 -1.6 L-6 -9 L-8.4 -9 L-5 -1.6 L-10.5 -1.3 L-12.6 -4.2 L-14.2 -4.2 L-13 0 L-14.2 4.2 L-12.6 4.2 L-10.5 1.3 L-5 1.6 L-8.4 9 L-6 9 L-1 1.6 Z"><animateMotion dur="18s" repeatCount="indefinite" rotate="auto"><mpath href="#alpha-route"/></animateMotion></path></g><rect x="424" y="140" width="94" height="20" rx="2" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.16)"/><g fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.42)" stroke-width="1.2" stroke-linejoin="round"><path d="M460 160 L482 160 L477 92 L465 92 Z"/><rect x="450" y="86" width="42" height="6" rx="1"/><path d="M452 86 L490 86 L495 64 L447 64 Z" fill="rgba(143,208,245,.32)"/><rect x="444" y="58" width="54" height="6" rx="2"/></g><g stroke="rgba(255,255,255,.35)" stroke-width="1"><path d="M461.5 66 L463 84"/><path d="M471 66 L471 84"/><path d="M480.5 66 L479 84"/></g><path d="M471 58 L471 38" stroke="rgba(255,255,255,.6)" stroke-width="1.6"/><circle cx="471" cy="35" r="8" fill="rgba(246,196,106,.22)" class="beacon"/><circle cx="471" cy="35" r="3.4" fill="#F6C46A" class="beacon"/><g fill="none" stroke="#8FD0F5" stroke-width="1.6" stroke-linecap="round"><path class="wave w1" d="M480 29 q6 6 0 12"/><path class="wave w1" d="M462 29 q-6 6 0 12"/><path class="wave w2" d="M486 24 q11 11 0 22"/><path class="wave w2" d="M456 24 q-11 11 0 22"/><path class="wave w3" d="M492 19 q16 16 0 32"/><path class="wave w3" d="M450 19 q-16 16 0 32"/></g></svg><div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21h6"/><path d="M10.2 21 11 12.5h2l.8 8.5"/><path d="M7.5 12.5h9"/><path d="M8.3 12.5 7 8.2h10l-1.3 4.3"/><path d="M6.3 8.2h11.4"/><path d="M12 8.2V4.6"/><circle cx="12" cy="3.6" r=".9" fill="#F6C46A" stroke="#F6C46A"/><path d="M15.6 2.4a4.2 4.2 0 0 1 0 4.4" stroke="#8FD0F5"/><path d="M8.4 2.4a4.2 4.2 0 0 0 0 4.4" stroke="#8FD0F5"/></svg></div><div><h1 class="name" style="margin:0">ALPHA<small>Verifikasi Restitusi</small></h1><div class="tag">Cocokkan tagihan rumah sakit dengan data asuransi, lalu catat ke Lapbul dan buku restitusi.</div></div></div><div class="meta"><span class="pill test"><span class="dot"></span>Mode demo · data karangan</span><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4"/><path d="M16 3v4"/></svg><span id="tgl"></span></span><span class="pill"><span class="dot"></span>Database restitusi.xlsx</span></div></header>
+<div id="flow"></div><div style="height:1.6rem"></div><main id="app"></main>
+<hr><section id="tentang"><h2 class="sec-title" style="margin:0 0 1rem">Tentang aplikasi</h2><div class="ab"><div><h3>Masalahnya</h3><p>Tagihan rumah sakit datang sebagai berkas scan dengan format berbeda-beda. Totalnya harus dicocokkan dengan data asuransi, lalu disalin ke Excel per pasien.</p></div><div><h3>Yang dikerjakan ALPHA</h3><p>Membaca scan dengan OCR, mengambil rincian pasien dari data asuransi, menandai total yang tidak cocok, lalu menulis hasil yang sudah diperiksa ke dua laporan Excel.</p></div><div><h3>Peran saya</h3><p>Membuat aplikasi ini selama bekerja di AirNav Indonesia, dari alur kerja dan tampilan sampai pembacaan scan dan penulisan laporannya.</p></div><div><h3>Dibuat dengan</h3><p>Python, Streamlit, PaddleOCR, pandas, dan openpyxl. Halaman demo ini tiruan di browser: OCR dan penyimpanannya disimulasikan.</p></div></div></section>
+<hr><div class="app-footer"><span><b>ALPHA</b> &nbsp;·&nbsp; Automated Ledger Processing for Healthcare Administration</span><span>Demo portofolio Raihan Alpha</span></div></div><script>const I=(p)=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={restart:I('<path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M5 4v4h4"/>'),box:I('<path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M3 4h18v4H3Z"/><path d="M10 12h4"/>'),copy:I('<rect x="8" y="3" width="12" height="14" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/>'),merge:I('<path d="M12 4v7l-6 8"/><path d="m12 11 6 8"/><path d="m9 7 3-3 3 3"/>'),folder:I('<path d="M3 19V6a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v2"/><path d="m3 19 3-9h16l-3 9Z"/>'),bolt:I('<path d="M13 3 6 13h5l-1 8 7-10h-5Z"/>'),key:I('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/>'),up:I('<path d="M6 3h8l4 4v14H6Z"/><path d="M12 17v-6"/><path d="m9.5 13 2.5-2.5 2.5 2.5"/>'),plus:I('<path d="M12 5v14M5 12h14"/>'),help:I('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7"/><path d="M12 17h.01"/>'),doc:I('<path d="M6 3h8l4 4v14H6Z"/><path d="M9 12h6M9 16h6"/>'),del:I('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'),clear:I('<path d="M5 7h12M4 12h14M3 17h12"/>'),pay:I('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/>'),img:I('<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>'),table:I('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M10 9.5V20"/>'),book:I('<path d="M12 6c-2-1.4-5-1.6-8-1v13c3-.6 6-.4 8 1 2-1.4 5-1.6 8-1V5c-3-.6-6-.4-8 1Z"/><path d="M12 6v13"/>'),save:I('<path d="M5 4h11l3 3v13H5Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>'),down:I('<path d="M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14"/>'),ref:I('<path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M19 4v4h-4"/>'),fam:I('<circle cx="8" cy="6" r="2.3"/><circle cx="16.5" cy="7" r="2"/><path d="M4.5 20v-6a3.5 3.5 0 0 1 7 0v6M13.5 20v-5.5a3 3 0 0 1 6 0V20"/>'),scan:I('<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10"/>'),play:I('<path d="M7 4.5v15l12-7.5Z"/>'),pen:'<svg class="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h11M4 11h8M4 16h5M13 19l1-3 6-6 2 2-6 6Z"/></svg>'};
+const BL=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+/* DATA KARANGAN. Nama orang, fasilitas kesehatan, nomor, dan angka tidak nyata. */
+const S="Cabang Surabaya";
+const p=(nama,kar,nik,st,tgl,jenis,diag,total,beban,cek="")=>({nama,kar,nik,st,tgl,jenis,diag,total,beban,net:total-beban,cab:S,ket:"",cek});
+const DB=[
+{inv:"LTK2612000417",rs:"RS Lentera Karang",tgl:"2026-12-14",pts:[p("Bagas Wirayudha","Bagas Wirayudha","90010021","Karyawan","03-12-2026","Rawat Jalan","Dispepsia",486500,0),p("Sekar Ayuningrum","Bagas Wirayudha","90010021","Suami/Isteri","05-12-2026","Rawat Jalan","ISPA",372000,45000),p("Rangga Pradipta","Dimas Pradipta","90010034","Anak Kandung","09-12-2026","Rawat Jalan","Demam",298500,0)]},
+{inv:"70990218",rs:"RS Teluk Kirana",tgl:"2026-12-16",pts:[p("Laras Kinanthi","Laras Kinanthi","90010047","Karyawan","08-12-2026","Rawat Jalan","Migrain",615000,75000),p("Yoga Mahendrata","Yoga Mahendrata","90010052","Karyawan","10-12-2026","Rawat Inap","Tifoid",7845000,0)]},
+{inv:"KMR.1127.XII.2026",rs:"Klinik Mata Randu",tgl:"2026-12-17",pts:[p("Naila Prameswati","Laras Kinanthi","90010047","Anak Kandung","11-12-2026","Rawat Jalan","Miopia",540000,120000)]},
+{inv:"PSM.0921.XII.2026",rs:"RS Puspa Samudra",tgl:"2026-12-18",salah:1622000,pts:[p("Arum Setyaningsih","Galih Setyawan","90010063","Suami/Isteri","02-12-2026","Rawat Jalan","Hipertensi",428750,0,"⚠️ Tulisan nama di scan kurang jelas"),p("Galih Setyawan","Galih Setyawan","90010063","Karyawan","04-12-2026","Rawat Jalan","Gastritis",391250,20000),p("Tirta Anggara","Tirta Anggara","90010078","Karyawan","12-12-2026","Rawat Jalan","Nyeri punggung",702000,0)]},
+{inv:"LTK2612000502",rs:"RS Lentera Karang",tgl:"2026-12-21",pts:[p("Dimas Pradipta","Dimas Pradipta","90010034","Karyawan","15-12-2026","Rawat Jalan","Alergi",265000,0),p("Wulan Pradipta","Dimas Pradipta","90010034","Suami/Isteri","16-12-2026","Rawat Jalan","Anemia",418000,30000)]},
+{inv:"70990265",rs:"RS Teluk Kirana",tgl:"2026-12-22",pts:[p("Tirta Anggara","Tirta Anggara","90010078","Karyawan","17-12-2026","Rawat Jalan","Fisioterapi",350000,0)]}];
+const CONTOH=DB.slice(0,4).map(d=>d.inv),sum=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0);
+const seed=n=>["Wisnu Hadiwinata","Wisnu Hadiwinata","Karyawan","20-11-2026","Rawat Jalan (Flu)",n,"X2611000388","28-11-2026",355000,355000,null];
+const RSN=[...new Set(DB.map(d=>d.rs))],sheetOf=rs=>rs.replace(/^(RS|Klinik) /,"").toUpperCase()+" DES 2026";
+const st0=()=>({items:[],flash:[],mode:0,tab:0,txt:"",folderQ:"",pick:[],files:[],busy:null,saveTab:0,okL:0,okR:0,saved:0,open:{},scan:0,month:12,year:2026,sheet:sheetOf(RSN[0]),q:"",fq:"",msgL:null,msgR:null,light:1,auto:1,medis:0});
+let s=st0(),lap=[],buku=Object.fromEntries(RSN.map(r=>[sheetOf(r),[seed(r)]])),job=0;
+const $=q=>document.querySelector(q),esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),nf=n=>n==null||n===""?"—":Number(n).toLocaleString("id-ID"),dmy=d=>d?d.split("-").reverse().join("-"):"—",canon=x=>x.toUpperCase().replace(/[^A-Z0-9]/g,"");
+const short=n=>{const d=(x,k)=>x.toLocaleString("id-ID",{maximumFractionDigits:k});return n>=1e6?`Rp ${d(n/1e6,n>=1e7?1:2)} jt`:n>=1e3?`Rp ${d(n/1e3,0)} rb`:`Rp ${n}`};
+const NI={info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/>',warn:'<path d="M12 4 2.8 19.5h18.4Z"/><path d="M12 10v4"/><path d="M12 17h.01"/>',ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 10"/>',chart:'<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-3"/>',wait:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>',edit:'<path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>'};
+const note=(t,k="info",ic)=>`<div class="note ${k}"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${NI[ic||k]}</svg></span><div>${t}</div></div>`;
+const chips=a=>a.map(x=>`<span class="chip">${esc(x)}</span>`).join(""),sec=(n,t,u)=>`<div class="sec"><div class="sec-num">${n}</div><div><h2 class="sec-title">${t}</h2><div class="sec-sub">${u}</div></div></div>`;
+const btn=(a,ic,t,o={})=>`<button type="button" class="b ${o.k||""}" data-a="${a}" ${o.d?"disabled":""}>${ic}${t}</button>`;
+const chk=(k,t,v)=>`<label class="ck"><input type="checkbox" data-c="${k}" ${v?"checked":""}><span>${t}</span></label>`;
+const pop=(t,b)=>`<details class="pop"><summary>${IC.help}${t}<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary><div>${b}</div></details>`;
+const exp=(k,ic,t,b)=>`<details class="ex" data-x="${k}" ${s.open[k]?"open":""}><summary><svg class="i ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg>${ic}<span>${t}</span></summary><div class="exb">${b}</div></details>`;
+const tabs=(k,a)=>`<div class="tabs" role="tablist">${a.map((t,i)=>`<button type="button" role="tab" aria-selected="${s[k]===i}" data-t="${k}:${i}">${t}</button>`).join("")}</div>`;
+const grid=(h,r,x="")=>`<div class="gr" tabindex="0"><table ${x}><thead><tr>${h.map(c=>`<th class="${c[1]||""}">${c[2]?IC.pen:""}${c[0]}</th>`).join("")}</tr></thead><tbody>${r}</tbody></table></div>`;
+const inp=(id,v,o={})=>`<input class="ce ${o.n?"n":""}" type="${o.t||"text"}" ${o.n?'inputmode="numeric"':""} data-e="${id}" value="${esc(v)}" placeholder="—" aria-label="${o.l||"isi"}">`;
+const sel=(id,v,a,l)=>`<select class="ce" data-e="${id}" aria-label="${l}">${a.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`;
+const crop=(t,c="")=>`<span class="crop ${c}">${esc(t)}</span>`;
+const mk=d=>({...d,key:canon(d.inv),pakai:1,noAs:0,rsTot:null,read:0,tglR:null,pts:d.pts.map(q=>({...q,simpan:1}))});
+const amount=i=>i.noAs?null:sum(i.pts0||(i.pts0=i.pts.map(q=>({...q}))),q=>q.total);
+function status(i){const rows=sum(i.pts,q=>q.total);if(i.noAs)return i.rsTot==null?"📝 Belum ada di Asuransi · isi manual":"📝 Belum ada di Asuransi";if(i.rsTot==null)return"⏳ Isi total RS";if(i.read&&rows!==i.rsTot)return`⚠️ Rincian pasien Rp ${nf(rows)} ≠ total`;const d=i.rsTot-amount(i);return d?`⚠️ Selisih Rp ${nf(Math.abs(d))}`:"✅ Cocok"}
+const used=()=>s.items.filter(i=>i.pakai),okAll=()=>used().every(i=>status(i)[0]==="✅"),step=()=>!s.items.length?1:s.saved?5:okAll()?3:2;
+const problems=q=>[!q.nama&&"nama pasien",!/^\d{6,}$/.test(q.nik)&&"e-NIK",!q.tgl&&"tgl berobat",!(q.total>0)&&"total biaya"].filter(Boolean);
+/* ---------- tampilan ---------- */
+function flow(){const c=step(),a=[["Pilih invoice","Ketik nomor atau upload scan RS"],["Verifikasi","Total RS dibanding Asuransi"],["Periksa pasien","Nama, status, dan jumlah"],["Simpan","Lapbul &amp; buku restitusi"]];return`<div class="flow"><div class="flow-steps">${a.map(([t,h],i)=>`<div class="flow-step ${i+1<c?"done":i+1===c?"active":"todo"}"><div class="flow-num">${i+1<c?"✓":i+1}</div><div class="flow-text"><b>${t}</b><span>${h}</span></div></div>`).join("")}</div><div class="flow-bar"><i style="width:${c>4?100:(c-.5)/4*100}%"></i></div></div>`}
+function s1(){const M=[[IC.box,"Paket invoice (disarankan)"],[IC.copy,"Dua file terpisah"],[IC.merge,"Satu file gabungan"]];
+let h=`<div class="row2">${sec("01","Pilih Invoice","Masukkan invoice yang mau dikerjakan. Belum ada yang tersimpan sampai kamu menekan Simpan.")}${btn("baru",IC.restart,"Mulai baru")}</div><div class="seg" role="radiogroup" aria-label="Cara kerja">${M.map((m,i)=>`<label class="${s.mode===i?"on":""}"><input type="radio" name="m" data-m="${i}" ${s.mode===i?"checked":""}>${m[0]}${m[1]}</label>`).join("")}</div>`;
+h+=s.flash.map(f=>`<div class="al ${f[0]}">${esc(f[1])}</div>`).join("");
+if(s.mode)return h+note("Mode ini ada di aplikasi aslinya. <b>Demo ini memakai mode Paket invoice</b>, cara kerja yang dipakai sehari-hari.","info");
+h+=exp("folder",IC.folder,`Folder Asuransi — ${DB.length} invoice siap dicari · kiriman terbaru 22 Des 2026`,`<label class="fl">Lokasi folder Asuransi</label><input class="tx" value="contoh/arsip-asuransi" readonly>`)+chk("light",`${IC.bolt}Mode ringan OCR — lebih cepat &amp; laptop tidak lag, sedikit kurang teliti`,s.light);
+h+=tabs("tab",[IC.key+"Ketik nomor",IC.up+"Upload scan RS",IC.folder+"Pilih dari folder"])+'<div class="tp">';
+if(s.tab===0)h+=`<div class="th"><div class="sec-sub">Ketik nomor invoice dari berkas RS — satu per baris atau pisahkan dengan koma.</div>${pop("Cara kerja","<ul><li>Nomor dicari di <b>folder Asuransi</b>; rincian pasien diambil dari file rekapnya.</li><li>Invoice RS yang ikut tersimpan dibaca dengan OCR untuk menghitung <b>selisih</b>.</li><li>Nomor yang <b>tidak ada</b> di folder tetap masuk paket dan bisa diisi manual.</li><li>Boleh mengetik <b>sebagian</b> nomor, minimal 4 karakter.</li></ul>")}</div><textarea id="txt" aria-label="Nomor invoice" placeholder="${CONTOH.join("\n")}">${esc(s.txt)}</textarea><div class="try">Belum punya nomornya? <button type="button" class="ln" data-a="contoh">Isi nomor contoh</button></div>${chk("auto","Baca juga invoice RS di folder Asuransi (OCR, agak lama)",s.auto)}${btn("ambil",IC.plus,"Ambil dari folder Asuransi",{k:"pr",d:!s.txt.trim()||s.busy})}`;
+if(s.tab===1)h+=`<div class="th"><div class="sec-sub">PDF atau foto scan berkas RS — boleh banyak invoice dalam satu file.</div>${pop("Tips scan","<ul><li>Cukup halaman <b>invoice</b> dan <b>rincian pasien</b>.</li><li>Scan <b>300 dpi</b> memberi bacaan paling jelas.</li><li>Halaman yang sudah dibaca tidak dibaca ulang.</li></ul>")}</div><div class="card"><h3>Scan Paket RS</h3><p>Di demo ini file aslimu tidak bisa diunggah. Pakai scan contoh yang sudah disediakan.</p><div class="dz">${IC.up}<div><b>Scan_paket_contoh.pdf</b><span>2 invoice, 2 halaman · data karangan</span></div>${btn("scan",IC.plus,s.files.length?"Sudah ditambahkan":"Pakai scan contoh",{d:s.files.length})}</div><p class="cap">Total file: ${s.files.length}</p></div>${chk("medis","Lewati halaman medis (resume, hasil lab) supaya lebih cepat",s.medis)}${btn("baca",IC.scan,"Baca scan &amp; cari invoice",{k:"pr",d:!s.files.length||s.busy})}`;
+if(s.tab===2){const w=s.folderQ.toLowerCase().split(/\s+/).filter(Boolean),l=DB.filter(d=>w.every(x=>`${d.inv} ${d.rs}`.toLowerCase().includes(x)));h+=`<label class="fl" for="fq0">Cari nomor invoice atau nama rumah sakit</label><input class="tx" id="fq0" data-q="folderQ" value="${esc(s.folderQ)}" placeholder="mis. LENTERA, TELUK KIRANA, 7099"><div class="fl">Pilih invoice (bisa lebih dari satu)</div><div class="pl">${l.map(d=>`<label class="ck"><input type="checkbox" data-pick="${d.inv}" ${s.pick.includes(d.inv)?"checked":""}><span>${d.inv} — ${d.rs} (${dmy(d.tgl)})</span></label>`).join("")||'<p class="cap">Tidak ada yang cocok.</p>'}</div>${btn("tambah",IC.plus,`Tambahkan ${s.pick.length} invoice ke paket`,{d:!s.pick.length||s.busy})}`}
+return h+"</div>"+(s.busy?`<div class="pg" role="status"><div>${esc(s.busy.t)}</div><i><b style="width:${s.busy.p}%"></b></i>${btn("batal","","Batalkan OCR")}</div>`:"")}
+function s2(){const u=used(),P=u.flatMap(i=>i.pts),T=sum(P,q=>q.total),B=sum(P,q=>q.beban),N=sum(P,q=>q.net),pb=P.filter(q=>q.beban>0).length,as=u.filter(i=>!i.noAs),ok=as.filter(i=>status(i)[0]==="✅").length,pend=u.filter(i=>status(i)[0]==="⏳"),w=u.filter(i=>status(i).startsWith("⚠️")),no=u.filter(i=>i.noAs),todo=s.items.filter(i=>!i.read&&!i.noAs);
+const st=[["Invoice",u.length,as.length!==u.length?`${as.length} ada di Asuransi`:"semua ada di Asuransi",""],["Total tagihan",short(T),`Rp ${nf(T)}`,""],["Dibayar perusahaan",short(N),`Rp ${nf(N)}`,""],["Beban karyawan",short(B),`${pb} pasien · Rp ${nf(B)}`,"gold"],["Cocok dengan RS",`${ok} / ${as.length}`,"total RS = Asuransi",as.length&&ok===as.length?"ok":"warn"]];
+let h=sec("02","Verifikasi per Invoice","Cocokkan total invoice RS dengan data Asuransi dan lihat selisihnya.")+`<div class="stats">${st.map(c=>`<div class="stat ${c[3]}"><div class="stat-label">${c[0]}</div><div class="stat-value">${c[1]}</div><div class="stat-sub">${c[2]}</div></div>`).join("")}</div><div class="th"><h3 class="sub-title">Daftar invoice</h3>${pop("Arti kolom","<p><b>Selisih RS − Asuransi</b>: harusnya 0. Kalau tidak, cek berkasnya.</p><p><b>Beban Karyawan</b>: bagian yang tidak ditanggung perusahaan. Ini yang dicatat di buku restitusi.</p><p><b>Total di Invoice RS</b> dan <b>Tanggal Tagihan</b> bisa diperbaiki langsung.</p>")}</div>`;
+h+=grid([["Pakai","c",1],["No Tagihan","",1],["Nama RS (laporan)","",1],["Pasien RS/Asr"],["Total di Invoice RS","r",1],["Total Asuransi","r"],["Selisih RS - Asuransi","r"],["Dibayar Perusahaan","r"],["Beban Karyawan","r"],["Tanggal Tagihan","",1],["Status"],["Sumber"]],s.items.map((i,n)=>`<tr><td class="c"><input type="checkbox" data-u="${n}" ${i.pakai?"checked":""} aria-label="Pakai ${i.inv}"></td><td>${esc(i.inv)}</td><td>${inp(`i:${n}:rs`,i.rs,{l:"Nama RS"})}</td><td>${i.read?i.pts.length:"-"} / ${i.noAs?"-":i.pts.length}</td><td class="r ${status(i).startsWith("⚠️")?"hot":""}">${inp(`i:${n}:rsTot`,i.rsTot??"",{n:1,l:"Total di Invoice RS"})}</td><td class="r">${nf(amount(i))}</td><td class="r">${i.rsTot==null||i.noAs?"—":nf(i.rsTot-amount(i))}</td><td class="r">${i.noAs?"—":nf(sum(i.pts,q=>q.net))}</td><td class="r">${i.noAs?"—":nf(sum(i.pts,q=>q.beban))}</td><td>${inp(`i:${n}:tglR`,i.tglR||"",{t:"date",l:"Tanggal Tagihan"})}</td><td>${status(i)}</td><td>${i.noAs?"-":i.read?"Scan RS (OCR)":"invoice RS ada di folder (belum dibaca)"}</td></tr>`).join(""));
+if(w.length)h+=note(`<b>${w.length} invoice perlu dicek</b> — totalnya beda dengan rincian atau data Asuransi.<br>${chips(w.map(i=>`${i.inv} · ${status(i).slice(2).trim()}`))}${w.some(i=>i.salah&&i.rsTot===i.salah)?'<br><span class="muted">Di contoh ini angka 5 terbaca 6 oleh OCR. Buka <b>Lihat letak bacaan di scan RS</b>, lalu betulkan totalnya jadi 1522000 di tabel.</span>':""}`,"warn");
+if(pend.length)h+=note(`<b>${pend.length} invoice belum punya total RS.</b> Klik <b>Baca invoice RS di folder</b> di bawah, atau ketik totalnya langsung di tabel.`,"info","wait");
+if(no.length)h+=note(`<b>${no.length} invoice belum ada di Asuransi.</b> Datanya diisi manual di bagian 03.<br>${chips(no.map(i=>i.inv))}`,"info","edit");
+const br=u.flatMap(i=>i.pts.filter(q=>q.beban>0).map(q=>[i,q]));
+h+=exp("beban",IC.pay,br.length?`Beban karyawan per pasien — ${br.length} pasien, Rp ${nf(sum(br,x=>x[1].beban))}`:"Beban karyawan per pasien — tidak ada",br.length?grid([["No Tagihan"],["Nama Pasien"],["Nama Karyawan"],["Cabang"],["Total Biaya","r"],["Dibayar Perusahaan","r"],["Beban Karyawan","r"]],br.map(([i,q])=>`<tr><td>${esc(i.inv)}</td><td>${esc(q.nama)}</td><td>${esc(q.kar)}</td><td>${q.cab}</td><td class="r">${nf(q.total)}</td><td class="r">${nf(q.net)}</td><td class="r">${nf(q.beban)}</td></tr>`).join("")):'<p class="cap">Semua tagihan di paket ini ditanggung penuh perusahaan.</p>');
+const rd=u.filter(i=>i.read);if(rd.length){const i=rd[Math.min(s.scan,rd.length-1)];h+=exp("scan",IC.img,"Lihat letak bacaan di scan RS",`<label class="fl" for="sc">Invoice</label><select class="tx" id="sc" data-scan>${rd.map((x,n)=>`<option value="${n}" ${x===i?"selected":""}>${esc(x.inv)} · ${esc(x.rs)}</option>`).join("")}</select><div class="cr3">${[["No. invoice",i.inv,i.inv],["Tanggal tagihan",dmy(i.tgl),dmy(i.tgl)],["Total","Rp "+nf(sum(i.pts0||i.pts,q=>q.total)),"Rp "+nf(i.salah||sum(i.pts0||i.pts,q=>q.total))]].map(([l,c,v],n)=>`<div><p class="cap">${l}</p>${crop(c,n===2&&i.salah?"blur":"")}<b class="${n===2&&i.salah?"badt":""}">terbaca: ${esc(v)}</b></div>`).join("")}</div><p class="cap">Kotak warna: biru = nama, ungu = tanggal, merah = total. Garis cokelat = batas kolom yang dipakai.</p>${paper(i)}`)}
+return h+`<div class="b3">${btn("docs",IC.doc,`Baca invoice RS di folder (${todo.length})`,{d:!todo.length||s.busy})}${btn("buang",IC.del,`Buang yang tidak dicentang (${s.items.length-u.length})`,{d:s.items.length===u.length})}${btn("kosong",IC.clear,"Kosongkan paket")}</div>`}
+function paper(i){const R=i.pts0||i.pts,y0=205,rh=34,H=y0+R.length*rh+150,t=(x,y,v,a="")=>`<text x="${x}" y="${y}" ${a}>${esc(v)}</text>`,b=(x,y,w,c)=>`<rect x="${x}" y="${y}" width="${w}" height="24" fill="${c}22" stroke="${c}" stroke-width="2"/>`;
+return`<div class="pp"><svg viewBox="0 0 760 ${H}" role="img" aria-label="Scan contoh invoice ${esc(i.inv)}"><rect width="760" height="${H}" fill="#e9e6de"/><g transform="rotate(-.5 380 200)" font-family="Courier New,monospace" font-size="15" fill="#2b2b33"><rect x="22" y="16" width="716" height="${H-34}" fill="#fbfaf5" stroke="#d4d0c4"/>${t(50,56,i.rs.toUpperCase(),'font-size="22" font-weight="700"')}${t(50,78,"Jl. Contoh No. 1 (alamat karangan)",'font-size="12" fill="#666"')}${t(480,56,"INVOICE",'font-size="22" font-weight="700"')}${t(50,118,"No. Invoice  : "+i.inv)}${t(50,142,"Tgl. Tagihan : "+dmy(i.tgl))}${b(168,102,i.inv.length*9.05+12,"#1766C2")}${b(180,126,102,"#7B3FB5")}<path d="M50 168H710M50 192H710" stroke="#777"/>${t(58,185,"No")}${t(110,185,"Tanggal")}${t(250,185,"Nama Pasien")}${t(600,185,"Jumlah")}${R.map((q,n)=>{const y=y0+n*rh+12;return b(104,y-17,104,"#7B3FB5")+b(244,y-17,q.nama.length*9.2+12,"#1766C2")+b(594,y-17,108,"#C0392B")+t(62,y,n+1)+t(110,y,q.tgl)+t(250,y,q.nama)+t(698,y,nf(q.total),'text-anchor="end"')}).join("")}<path d="M95 168V${H-125}M235 168V${H-125}M585 168V${H-125}" stroke="#9A6B3A" stroke-width="1.6" stroke-dasharray="6 5"/><path d="M50 ${H-122}H710" stroke="#777"/>${b(560,H-112,142,"#C0392B")}${t(440,H-95,"TOTAL",'font-weight="700"')}<g ${i.salah?'opacity=".72" style="filter:blur(.7px)"':""}>${t(698,H-95,"Rp "+nf(sum(R,q=>q.total)),'text-anchor="end" font-weight="700"')}</g>${t(50,H-46,"DOKUMEN CONTOH — SEMUA DATA KARANGAN",'font-size="12" fill="#888"')}</g></svg></div>`}
+function s3(){const all=s.items.flatMap((i,a)=>i.pts.map((q,b)=>[i,q,a,b])),sc=s.items.some(i=>i.read),fl=all.filter(x=>x[1].simpan&&x[1].cek.includes("⚠️"));
+let h=sec("03","Periksa Data Pasien","Satu baris = satu pasien. Klik sel untuk memperbaiki.");
+if(s.items.some(i=>i.noAs))h+=note("Invoice yang belum ada di Asuransi diisi dari berkas RS: ketik <b>nama pasien, tanggal berobat, total biaya</b>. Kalau namanya ada di database keluarga, e-NIK, karyawan, dan status terisi otomatis.","info","edit");
+h+=`<div class="th"><h3 class="sub-title">${all.length} pasien</h3>${pop("Sumber data","<ul><li><b>Nama, tanggal, total</b> dibaca dari scan RS. Kolom <i>Scan</i> menampilkan potongan gambarnya.</li><li><b>e-NIK, status, nama karyawan</b> dari data Asuransi atau database keluarga.</li><li><b>Cek</b> berisi perbedaan atau tulisan yang kurang jelas.</li></ul>")}</div>`;
+const H=[["Simpan","c",1],["No Tagihan"],["Tanggal Tagihan"],...(sc?[["Scan Nama"]]:[]),["Nama Pasien","",1],...(sc?[["Scan Tgl"]]:[]),["Tgl Berobat","",1],...(sc?[["Scan Total"]]:[]),["Total Biaya","r",1],["Beban Karyawan","r",1],["Dibayar Perusahaan","r",1],["Status Pasien","",1],["E-NIK","",1],["Nama Karyawan","",1],["Cabang","",1],["Jenis","",1],["Diagnosa","",1],["Keterangan","",1],["Cek"]];
+h+=grid(H,all.map(([i,q,a,b])=>{const e=(f,o)=>inp(`p:${a}:${b}:${f}`,q[f]??"",{l:f,...o}),o0=i.pts0?.[b]||q,c=(v,x)=>sc?`<td>${i.read?crop(v,x):"—"}</td>`:"";return`<tr><td class="c"><input type="checkbox" data-s="${a}:${b}" ${q.simpan?"checked":""} aria-label="Simpan ${esc(q.nama)}"></td><td>${esc(i.inv)}</td><td>${dmy(i.tglR)}</td>${c(o0.nama,q.cek?"blur":"")}<td class="w">${e("nama")}</td>${c(o0.tgl)}<td>${e("tgl")}</td>${c(nf(o0.total))}<td class="r">${e("total",{n:1})}</td><td class="r">${e("beban",{n:1})}</td><td class="r">${e("net",{n:1})}</td><td>${sel(`p:${a}:${b}:st`,q.st,["Karyawan","Suami/Isteri","Anak Kandung"],"Status")}</td><td>${e("nik")}</td><td class="w">${e("kar")}</td><td>${e("cab")}</td><td>${sel(`p:${a}:${b}:jenis`,q.jenis,["Rawat Jalan","Rawat Inap"],"Jenis")}</td><td>${e("diag")}</td><td>${e("ket")}</td><td>${esc(q.cek)||"—"}</td></tr>`}).join(""),sc?'class="tall"':"");
+if(fl.length)h+=note(`<b>${fl.length} baris perlu dicek</b> — lihat kolom <b>Cek</b> di tabel.<br>${chips(fl.map(x=>x[1].nama||"?"))}`,"warn");return h}
+function s4(){const R=used().flatMap(i=>i.pts.filter(q=>q.simpan).map(q=>[i,q]));let h=sec("04","Simpan","Tulis ke Lapbul (format kantor pusat) dan buku restitusi.");if(!R.length)return h+'<div class="al info">Belum ada pasien yang dicentang untuk disimpan.</div>';
+const pr=R.map(([i,q])=>[...(i.tglR?[]:["tanggal tagihan"]),...problems(q)]),bad=pr.filter(x=>x.length).length,cn={};pr.flat().forEach(x=>cn[x]=(cn[x]||0)+1);
+if(bad)h+=note(`<b>${bad} dari ${R.length} baris belum lengkap.</b> Lengkapi di tabel atas, atau tetap simpan lalu isi di Excel.<br>${chips(Object.entries(cn).map(([k,v])=>`${k}: ${v}`))}`,"warn");
+const cv=[!okAll()&&"ada invoice yang totalnya belum dicek/cocok",bad&&"ada data yang masih kosong"].filter(Boolean),ct="Data sudah saya periksa"+(cv.length?` (walaupun ${cv.join(" dan ")})`:"")+".",fn=`Lapbul_RS_Echain_${BL[s.month-1].slice(0,3)}_${s.year}.xlsx`;
+h+=tabs("saveTab",[IC.table+"Lapbul (format kantor pusat)",IC.book+"Buku Restitusi"])+'<div class="tp">';
+if(!s.saveTab)h+=`<div class="c21"><div><label class="fl" for="mo">Bulan laporan</label><select class="tx" id="mo" data-n="month">${BL.map((b,n)=>`<option value="${n+1}" ${s.month===n+1?"selected":""}>${b}</option>`).join("")}</select></div><div><label class="fl" for="yr">Tahun</label><input class="tx" id="yr" type="number" min="2020" max="2100" data-n="year" value="${s.year}"></div></div>${note(`<b>${R.length} baris</b> akan ditambahkan ke <b>${fn}</b>. Baris yang sudah ada dilewati.<br><span class="muted">Folder: contoh/output (simulasi, tidak ada file yang ditulis)</span>`,"info","chart")}${chk("okL",ct,s.okL)}<div class="b3">${btn("sL",IC.save,"Simpan ke Lapbul",{k:"pr",d:!s.okL})}<span></span>${btn("csv",IC.down,"Unduh baris paket ini (CSV)")}</div>${s.msgL?`<div class="al ${s.msgL[0]}">${s.msgL[1]}</div>`:""}`;
+else h+=`<div class="th"><div class="sec-sub">Sheet tujuan tiap invoice di <b>Database restitusi.xlsx</b>, disarankan otomatis dari nama RS dan tanggal.</div>${pop("Cara penulisan","<ul><li>Tiap invoice dikelompokkan <b>per cabang</b>.</li><li>Penutup tabel dan terbilang dihitung ulang otomatis.</li><li>Data yang sudah ada dilewati, jadi aman bila tersimpan dua kali.</li></ul>")}</div>${grid([["No Tagihan"],["Rumah Sakit"],["Pasien","r"],["Sheet tujuan","",1]],used().map(i=>{const n=s.items.indexOf(i),v=i.sheet||(buku[sheetOf(i.rs)]?sheetOf(i.rs):Object.keys(buku)[0]);i.sheet=v;return`<tr><td>${esc(i.inv)}</td><td>${esc(i.rs)}</td><td class="r">${i.pts.filter(q=>q.simpan).length}</td><td>${sel(`i:${n}:sheet`,v,Object.keys(buku),"Sheet tujuan")}</td></tr>`}).join(""))}${chk("okR",ct,s.okR)}${btn("sR",IC.save,"Simpan ke Buku Restitusi",{k:"pr",d:!s.okR})}${s.msgR?`<div class="al ${s.msgR[0]}">${s.msgR[1]}</div>`:""}`;
+return h+"</div>"}
+const BH=["No","Nama Pegawai","Nama Pasien","Hubungan dengan Karyawan","Tgl Berobat","Rawat inap/rawat jalan (diagnosa)","Nama RS","No Invoice","Tanggal Invoice","Total biaya pengobatan","Total Jumlah Tagihan","Beban Karyawan/BPJS"];
+const FAM=(()=>{const m={};DB.flatMap(d=>d.pts).forEach(q=>m[q.nama]=q);return Object.values(m)})();
+function bodyBuku(){const q=s.q.toLowerCase(),r=buku[s.sheet].map((x,n)=>[n+1,...x]).filter(x=>!q||x.join(" ").toLowerCase().includes(q));return`<p class="cap">Database restitusi.xlsx · ${r.length} baris data</p>`+(r.length?grid(BH.map((b,n)=>[b,n>8?"r":""]),r.map(x=>`<tr>${x.map((v,n)=>`<td class="${n>8?"r":""}">${n>8?nf(v):esc(v)}</td>`).join("")}</tr>`).join("")):'<div class="al info">Tidak ada data yang ditemukan.</div>')}
+function bodyFam(){const q=s.fq.toLowerCase(),r=FAM.filter(x=>!q||`${x.nama} ${x.kar} ${x.nik}`.toLowerCase().includes(q));return`<p class="cap">${r.length} baris</p>`+grid([["Nama Karyawan"],["e-NIK"],["Status Keluarga"],["Nama Keluarga"],["Kedudukan"]],r.map(x=>`<tr><td>${x.kar}</td><td>${x.nik}</td><td>${x.st}</td><td>${x.nama}</td><td>${x.cab}</td></tr>`).join(""))}
+const s5=()=>sec("05","Buku Restitusi","Isi Database restitusi.xlsx saat ini, per sheet.")+`<div class="c31"><div><label class="fl" for="sh">Pilih sheet</label><select class="tx" id="sh" data-n="sheet">${Object.keys(buku).map(k=>`<option ${k===s.sheet?"selected":""}>${k}</option>`).join("")}</select></div>${btn("muat",IC.ref,"Muat ulang")}</div><label class="fl" for="q">Cari data</label><input class="tx" id="q" data-q="q" value="${esc(s.q)}" placeholder="Ketik nama, nomor invoice, rumah sakit, dll."><div id="bk">${bodyBuku()}</div>${exp("fam",IC.fam,"Database Keluarga Karyawan",`<p class="cap">Dipakai untuk mengisi nama pegawai dan hubungan secara otomatis.</p><label class="fl" for="fq">Cari nama</label><input class="tx" id="fq" data-q="fq" value="${esc(s.fq)}" placeholder="Ketik nama karyawan, anggota keluarga, e-NIK, dll."><div id="fm">${bodyFam()}</div>`)}`;
+function draw(){const sc=[...document.querySelectorAll(".gr")].map(g=>g.scrollLeft);$("#flow").innerHTML=flow();$("#app").innerHTML=s1()+(s.items.length&&!s.mode?`<hr id="b2">${s2()}<hr id="b3">${s3()}<hr id="b4">${s4()}`:"")+`<hr>${s5()}`;const g=document.querySelectorAll(".gr");if(g.length===sc.length)g.forEach((x,i)=>x.scrollLeft=sc[i])}
+/* ---------- aksi ---------- */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function ocr(list){const me=++job,n=list.length,ok=[];for(let k=0;k<n;k++){for(const f of[.35,.8]){s.busy={t:`Membaca invoice RS ${list[k].inv} (${k+1}/${n})...`,p:(k+f)/n*100};draw();await wait(matchMedia("(prefers-reduced-motion:reduce)").matches?120:520);if(me!==job)return}const i=list[k];i.pts0=i.pts0||i.pts.map(q=>({...q}));i.read=1;i.rsTot=i.salah||sum(i.pts0,q=>q.total);i.tglR=i.tgl;ok.push(i.inv)}s.busy=null;s.flash.push(["success","Invoice RS dibaca: "+ok.join(", ")+"."]);draw()}
+function add(ds){const n=[],e=[];ds.forEach(d=>{if(s.items.some(i=>i.key===canon(d.inv)))e.push(d.inv);else{const i=mk(d);s.items.push(i);n.push(i)}});s.saved=0;s.flash=[];s.msgL=s.msgR=null;if(n.length)s.flash.push(["success",`${n.length} invoice ditambahkan ke paket: ${n.map(i=>i.inv).join(", ")}`]);if(e.length)s.flash.push(["info","Sudah ada di paket: "+e.join(", ")]);return n}
+const go=id=>setTimeout(()=>$(id)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}),60);
+async function ambil(){const t=s.txt.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean),hit=[],no=[];t.forEach(x=>{const c=canon(x),m=DB.filter(d=>canon(d.inv)===c||(c.length>=4&&canon(d.inv).startsWith(c)));m.length?hit.push(...m):no.push(x)});const n=add([...new Set(hit)]);no.forEach(x=>{if(!s.items.some(i=>i.key===canon(x)))s.items.push({inv:x,key:canon(x),rs:"",tgl:null,tglR:null,pakai:1,noAs:1,read:0,rsTot:null,pts:[{...p("","","","Karyawan","","Rawat Jalan","",null,null),net:null,simpan:1}]})});if(no.length)s.flash.push(["warning",`${no.length} invoice tidak ada di folder Asuransi: ${no.join(", ")}. Tetap dimasukkan, isi datanya di bagian 03.`]);s.txt="";draw();if(s.auto&&n.length)await ocr(n);if(s.items.length)go("#b2")}
+const rec=()=>used().flatMap(i=>i.pts.filter(q=>q.simpan).map(q=>[i,q]));
+const A={baru(){job++;s=st0();draw();go("#flow")},kosong(){job++;s.items=[];s.flash=[];s.saved=0;s.busy=null;draw()},contoh(){s.txt=CONTOH.join("\n");draw()},ambil,scan(){s.files=[1];draw()},async baca(){const n=add([DB[4],DB[5]]);s.files=[];draw();if(n.length)await ocr(n);go("#b2")},async tambah(){const n=add(DB.filter(d=>s.pick.includes(d.inv)));s.pick=[];draw();if(n.length)await ocr(n);go("#b2")},batal(){job++;s.busy=null;s.flash.push(["info","Pembacaan OCR dibatalkan. Yang sudah terbaca tetap tersimpan."]);draw()},docs(){ocr(s.items.filter(i=>!i.read&&!i.noAs))},buang(){s.items=s.items.filter(i=>i.pakai);draw()},muat(){draw()},
+sL(){let a=0,k=0;rec().forEach(([i,q])=>{const id=[s.month,s.year,i.key,q.nama,q.tgl].join();lap.includes(id)?k++:(lap.push(id),a++)});s.msgL=a?["success",`${a} baris tersimpan di Lapbul_RS_Echain_${BL[s.month-1].slice(0,3)}_${s.year}.xlsx (simulasi).${k?` ${k} baris sudah ada sehingga dilewati.`:""}`]:["info","Semua baris paket ini sudah ada, tidak ada yang ditambahkan."];s.saved=1;draw()},
+sR(){let a=0,k=0,last;rec().forEach(([i,q])=>{const r=[q.kar||q.nama,q.nama,q.st==="Suami/Isteri"?"Istri":q.st==="Anak Kandung"?"Anak":"Karyawan",q.tgl,`${q.jenis}${q.diag?` (${q.diag})`:""}`,i.rs,i.inv,dmy(i.tglR),q.total,i.noAs?null:q.net,q.beban||null],b=buku[i.sheet];if(b.some(x=>x[1]===r[1]&&x[6]===r[6]&&x[3]===r[3]))k++;else{b.push(r);a++}last=last||i.sheet});if(last)s.sheet=last;s.q="";s.msgR=a?["success",`${a} baris baru tersimpan di Database restitusi.xlsx (simulasi).${k?` ${k} baris sudah ada sehingga dilewati.`:""} Lihat hasilnya di bagian 05.`]:["info","Data ini sudah ada di database, tidak ada yang ditambahkan."];s.saved=1;draw()},
+csv(){const q=v=>`"${String(v??"").replace(/"/g,'""')}"`,L=[["E-NIK","NAMA PASIEN","STATUS PASIEN","TANGGAL","NO TAGIHAN","NAMA RS","JUMLAH","KETERANGAN"],...rec().map(([i,x])=>[x.nik,x.nama,x.st,dmy(i.tglR),i.inv,i.rs,x.net,"DATA CONTOH"])].map(r=>r.map(q).join(";")).join("\r\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+L],{type:"text/csv"}));a.download="Contoh_Lapbul_paket.csv";a.click()},
+async tur(){job++;s=st0();s.txt=CONTOH.join("\n");draw();await ambil()}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]"),t=e.target.closest("[data-t]");if(b&&!b.disabled)A[b.dataset.a]();else if(t){const[k,v]=t.dataset.t.split(":");s[k]=+v;draw()}document.querySelectorAll(".pop[open]").forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.addEventListener("toggle",e=>{const k=e.target.dataset?.x;if(k)s.open[k]=e.target.open},true);
+document.addEventListener("input",e=>{const t=e.target;if(t.id==="txt"){s.txt=t.value;$('[data-a="ambil"]').disabled=!s.txt.trim()}const k=t.dataset.q;if(k){s[k]=t.value;if(k==="q")$("#bk").innerHTML=bodyBuku();else if(k==="fq")$("#fm").innerHTML=bodyFam();else{const c=t.selectionStart;draw();const n=$("#fq0");n.focus();n.setSelectionRange(c,c)}}});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;if(d.c!=null)s[d.c]=t.checked;else if(d.m!=null)s.mode=+d.m;else if(d.u!=null)s.items[d.u].pakai=t.checked;else if(d.s!=null){const[a,b]=d.s.split(":");s.items[a].pts[b].simpan=t.checked}else if(d.pick!=null)s.pick=t.checked?[...s.pick,d.pick]:s.pick.filter(x=>x!==d.pick);else if(d.scan!=null)s.scan=+t.value;else if(d.n!=null)s[d.n]=d.n==="sheet"?t.value:+t.value;else if(d.e){const k=d.e.split(":"),num=["rsTot","total","beban","net"].includes(k.at(-1)),v=num?(t.value.replace(/\D/g,"")===""?null:+t.value.replace(/\D/g,"")):t.value.trim();if(k[0]==="i")s.items[k[1]][k[2]]=v;else{const q=s.items[k[1]].pts[k[2]];q[k[3]]=v;if(k[3]==="nama"){q.cek="";const f=FAM.find(x=>x.nama.toLowerCase()===v.toLowerCase());if(f){q.nama=f.nama;q.kar=f.kar;q.nik=f.nik;q.st=f.st}}if(k[3]==="total"||k[3]==="beban")q.net=Math.max((q.total||0)-(q.beban||0),0)}s.saved=0}else return;draw()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".ce"))e.target.blur()});
+{const d=new Date();$("#tgl").textContent=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"][d.getDay()]+`, ${d.getDate()} ${BL[d.getMonth()]} ${d.getFullYear()}`}
+draw();
+</script></body></html>
